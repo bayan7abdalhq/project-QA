@@ -25,6 +25,6 @@ test('Test check empty username and empty password',async({page})=>{
 test('Test empty username and exist password',async({page})=>{
   const loginPage = new LoginPageClass(page);
   await page.goto(process.env.BASEURL!)
-  await loginPage.login('', 'secret_sauce');
+  await loginPage.login('',process.env.PASS_WORD! );
   await expect(page.locator('[data-test="error"]')).toBeVisible()
 })
